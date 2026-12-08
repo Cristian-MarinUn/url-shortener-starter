@@ -12,3 +12,8 @@ output "backend_service_account_email" {
   description = "Runtime service account email for the backend Cloud Run service."
   value       = google_service_account.backend.email
 }
+
+output "cloud_sql_connection_name" {
+  description = "Cloud SQL instance connection name for the backend Unix socket."
+  value       = google_sql_database_instance.postgres.connection_name
+}

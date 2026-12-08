@@ -26,6 +26,22 @@ permanecer privado, con acceso uniforme a nivel de bucket y prevención de acces
 - Los tres bindings `google_secret_manager_secret_iam_member` conceden `secretAccessor` únicamente sobre cada
   secreto: backend accede a ambos; frontend solo a `shared-secret`.
 
+## Recursos de la base de datos
+
+- Cloud SQL PostgreSQL 15 usa `db-f1-micro`, edición Enterprise, disponibilidad zonal, disco PD-SSD de 10 GB
+  y sin autoescalado. El nombre de la instancia tiene un sufijo generado con `random_id`.
+- La instancia tiene IP pública y exige conexiones cifradas; no configura `authorized_networks`. El backend
+  se conectará por el socket Unix de Cloud SQL y recibe `roles/cloudsql.client`.
+- Las operaciones automáticas de backup y PITR están deshabilitadas deliberadamente para reducir costos.
+  Esta decisión es apropiada para la práctica, pero no aporta recuperación ante desastres.
+- `deletion_protection` está desactivado y no hay `prevent_destroy`, permitiendo recrear o destruir el entorno
+  desde Terraform.
+- La base y el usuario se llaman `shortener`. Ambos usan `deletion_policy = "ABANDON"` para que Terraform no
+  intente borrar objetos PostgreSQL cuando se destruya la infraestructura.
+- Un único `ephemeral "random_password"` genera la contraseña de 48 caracteres alfanuméricos. El mismo valor
+  alimenta `password_wo` del usuario SQL y `secret_data_wo` de la primera versión de `db-password`, controlados
+  por `db_password_generation`.
+
 ## Rotación de secretos
 
 Los valores secretos no se configuran como variables, defaults ni outputs. Los contadores son locales no
