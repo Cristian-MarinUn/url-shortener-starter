@@ -6,8 +6,7 @@ import httpx
 from fastapi import FastAPI, Request, Response
 from fastapi.responses import FileResponse
 
-# TODO: esto no debería estar aquí
-SHARED_SECRET = os.environ.get("SHARED_SECRET", "[REDACTED]")
+SHARED_SECRET = os.environ["SHARED_SECRET"]
 BACKEND_URL = os.environ["BACKEND_URL"].rstrip("/")
 
 STATIC_DIR = Path(__file__).parent / "static"

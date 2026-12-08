@@ -7,9 +7,8 @@ from fastapi import APIRouter, Depends, FastAPI, Header, HTTPException
 from fastapi.responses import RedirectResponse
 from pydantic import BaseModel
 
-# TODO: esto no debería estar aquí
-DB_PASSWORD = os.environ.get("DB_PASSWORD", "[REDACTED]")
-SHARED_SECRET = os.environ.get("SHARED_SECRET", "[REDACTED]")
+DB_PASSWORD = os.environ["DB_PASSWORD"]
+SHARED_SECRET = os.environ["SHARED_SECRET"]
 
 DB_HOST = os.environ.get("DB_HOST", "localhost")
 DB_NAME = os.environ.get("DB_NAME", "shortener")
