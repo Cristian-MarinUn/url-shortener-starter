@@ -17,3 +17,18 @@ output "cloud_sql_connection_name" {
   description = "Cloud SQL instance connection name for the backend Unix socket."
   value       = google_sql_database_instance.postgres.connection_name
 }
+
+output "backend_url" {
+  description = "Public URL of the backend Cloud Run service (requires X-Shared-Secret)."
+  value       = google_cloud_run_v2_service.backend.uri
+}
+
+output "frontend_url" {
+  description = "Public URL of the frontend; goes in ENTREGA.yaml."
+  value       = google_cloud_run_v2_service.frontend.uri
+}
+
+output "images" {
+  description = "Container images deployed, with their fixed tags."
+  value       = local.images
+}

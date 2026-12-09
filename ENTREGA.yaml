@@ -1,5 +1,5 @@
 # Completa este archivo y déjalo en la raíz de tu repositorio.
 # El autocalificador lo lee para encontrar tu despliegue.
 
-project_id: ""      # ID del proyecto de Google Cloud donde lo desplegaste
-frontend_url: ""    # URL pública del frontend (la que abre una persona en el navegador)
+project_id: "acortador-nube-2026-c1"      # ID del proyecto de Google Cloud donde lo desplegaste
+frontend_url: "https://urlshortener-frontend-dbqlk6h4yq-uc.a.run.app"    # URL pública del frontend (la que abre una persona en el navegador)

@@ -1,0 +1,14 @@
+# Lo que NO se sube a Cloud Build con "gcloud builds submit".
+.gcloudignore
+.git
+.venv
+venv
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+tests/
+.env
+.env.*
+*.tfvars
+*.tfstate*

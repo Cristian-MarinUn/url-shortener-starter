@@ -1,0 +1,17 @@
+# Nada de esto debe entrar en la imagen.
+.git
+.venv
+venv
+__pycache__
+*.pyc
+.pytest_cache
+.ruff_cache
+tests
+terraform
+.env
+.env.*
+*.tfvars
+*.tfstate*
+*.pem
+*.key
+.gcloudignore
