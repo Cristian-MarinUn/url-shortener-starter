@@ -1,0 +1,11 @@
+# Lo usa terraform/build.tf (gcloud builds submit --config).
+# Construye la imagen de un servicio y la sube a Artifact Registry con la etiqueta que recibe en _IMAGE.
+steps:
+  - name: gcr.io/cloud-builders/docker
+    args: ["build", "-t", "${_IMAGE}", "."]
+images:
+  - "${_IMAGE}"
+options:
+  # Obligatorio al usar una cuenta de servicio propia: los logs van solo a Cloud Logging,
+  # así que Cloud Build no crea buckets de logs fuera de Terraform.
+  logging: CLOUD_LOGGING_ONLY
