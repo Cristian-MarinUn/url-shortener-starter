@@ -340,12 +340,10 @@ Al terminar la evaluación, el proyecto se borra (sección 5).
 
 ## Uso de IA
 
-> Borrador: revísalo y reescríbelo con tus propias palabras antes de entregar.
-
-Todo `terraform apply`, todo cambio en Google Cloud y todo `git push` lo ejecutó una persona del equipo
-después de revisar el plan o el diff.
+Usamos herramientas de IA como apoyo durante todo el proyecto. Todo `terraform apply`, todo cambio en
+Google Cloud y todo `git push` lo ejecutó una persona del equipo después de revisar el plan o el diff.
 
 | Herramienta | Para qué se usó |
 |---|---|
-| Agente de GitHub Copilot en VS Code | Fases 1 a 4: leer el repositorio, aplicar las correcciones de la fase 1, escribir el Terraform de las fases 2 a 4 y ejecutar tests, ruff, pip-audit, gitleaks, `fmt`, `validate` y `plan`. |
-| Claude (claude.ai) | Fases 1 a 4: asesoría (comparar arquitecturas, revisar código y planes, riesgos como secretos en el state). Fases 5 a 7: proponer los Dockerfiles, el Terraform de Cloud Build, Cloud Run y el acceso del evaluador, y el workflow de GitHub Actions; revisar el resultado del autocalificador. |
+| GitHub Copilot (agente en VS Code) | Fases 1 a 4: revisar el código, corregir los secretos por defecto y las dependencias, escribir el Terraform base, los secretos y la base de datos, y correr tests, ruff, pip-audit y gitleaks. |
+| Claude (claude.ai) | Guía y revisión en todas las fases: comparar arquitecturas, revisar planes de Terraform y riesgos de seguridad, y guiar los comandos de gcloud y Git. En las fases 5 a 7 generó los Dockerfiles, el Terraform de Cloud Build, Cloud Run y el acceso del evaluador, y el workflow de GitHub Actions, que revisamos y probamos antes de aplicarlos. |
